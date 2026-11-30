@@ -25,6 +25,9 @@ trycut/deleteaccount/index.html     TryCut AI account-deletion request page
 facemap/index.html                  FaceMap product page
 facemap/privacypolicy/index.html    FaceMap Privacy Policy
 facemap/termsofservice/index.html   FaceMap Terms of Service
+part107/index.html                  Part 107 Test Prep product page
+part107/privacypolicy/index.html    Part 107 Test Prep Privacy Policy
+part107/termsofservice/index.html   Part 107 Test Prep Terms of Service
 404.html                            Not-found page (used by most static hosts automatically)
 assets/css/style.css                Full design system + component styles
 assets/js/main.js                   Progressive enhancement only
