@@ -43,7 +43,7 @@
         <span class="eyebrow">TryCut AI</span>
         <h1>Privacy Policy</h1>
         <p>How TryCut AI, developed under the DSLR Labs brand, collects and handles your data.</p>
-        <p class="legal-updated">Last updated: 5 September 2026</p>
+        <p class="legal-updated">Last updated: 1 December 2026</p>
       </div>
 
       <div class="legal-content">
@@ -64,6 +64,18 @@
               <dd>Collected each hairstyle generation, sent to Google's AI service (Gemini API) to generate the preview; not used for any other purpose.</dd>
             </div>
             <div>
+              <dt>Selfie for your AI analysis</dt>
+              <dd>Collected once after your first purchase (and at most once every 30 days after that), sent to Google's AI service (Gemini API) to produce your analysis report; not used for any other purpose.</dd>
+            </div>
+            <div>
+              <dt>AI analysis report</dt>
+              <dd>Your face shape, hairline and hair type, the cuts recommended for you with reasons, and cuts to avoid. Text only, no photo. Stored with your account and on your phone so you can open it again under My analysis.</dd>
+            </div>
+            <div>
+              <dt>Quiz answers</dt>
+              <dd>Your age range, hair type and length, the look you want, styling time, biggest worry and when your next haircut is. Stored on your phone, and sent with your selfie when your AI analysis runs so the recommendations fit you. The first name you enter stays on your phone and is never sent to us.</dd>
+            </div>
+            <div>
               <dt>Generated result image</dt>
               <dd>Created each hairstyle generation, shown to you; stored so you can view past results.</dd>
             </div>
@@ -80,6 +92,7 @@
 
         <section>
           <h2><span class="num">2</span> Where your data lives, and who processes it</h2>
+          <p>Before you sign in, the app uses an anonymous Firebase guest account so you can buy credits; it holds no personal details, and signing in after your purchase moves your credits and report to your account.</p>
           <dl class="legal-defs">
             <div>
               <dt>Firebase Authentication (Google)</dt>
@@ -95,11 +108,11 @@
             </div>
             <div>
               <dt>Amazon DynamoDB (AWS)</dt>
-              <dd>Stores records of each generation you request (which style, when, status) and a billing ledger of credit transactions. The billing ledger is retained after account deletion for financial record-keeping — see "Account deletion" below.</dd>
+              <dd>Stores records of each generation you request (which style, when, status), your AI analysis report, and a billing ledger of credit transactions. The billing ledger is retained after account deletion for financial record-keeping — see "Account deletion" below.</dd>
             </div>
             <div>
               <dt>Google (Gemini API)</dt>
-              <dd>Google's AI service that generates your hairstyle preview. Your uploaded photo is sent to this API for the sole purpose of producing that one generation; we do not use your photos to train any model, and we do not share your photos with any other party. Uploaded photos are deleted from our storage 24 hours after the generation finishes. You agree to this processing when you sign in and use the app. See Google's own API terms for how Google itself handles data submitted to the Gemini API.</dd>
+              <dd>Google's AI service that generates your hairstyle preview and reads your selfie for your AI analysis report. Your uploaded photo is sent to this API for the sole purpose of producing that one generation or that one analysis; we do not use your photos to train any model, and we do not share your photos with any other party. Uploaded photos are deleted from our storage 24 hours after the generation finishes. You agree to this processing on the AI disclosure screen in the app, before any photo is sent. See Google's own API terms for how Google itself handles data submitted to the Gemini API.</dd>
             </div>
             <div>
               <dt>RevenueCat</dt>
@@ -118,6 +131,7 @@
           <ul class="legal-list">
             <li>Your uploaded photos and generated results (Amazon S3)</li>
             <li>Your generation history records (Amazon DynamoDB)</li>
+            <li>Your AI analysis report (Amazon DynamoDB and your phone)</li>
             <li>Your cached subscription-status record</li>
           </ul>
           <p>This does not automatically delete your underlying Google/Firebase sign-in or your Firestore profile record (email, display name, profile photo URL). To have these fully removed, contact <a href="mailto:support.trycut@gmail.com">support.trycut@gmail.com</a> and we will complete the deletion manually.</p>
