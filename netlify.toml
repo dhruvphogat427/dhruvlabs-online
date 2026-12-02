@@ -25,3 +25,10 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Part 107 app reviewer-access switch: always fresh, readable from any origin.
+[[headers]]
+  for = "/part107/review.json"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Access-Control-Allow-Origin = "*"

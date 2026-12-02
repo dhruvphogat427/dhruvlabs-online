@@ -1,0 +1,7 @@
+{
+  "_comment": "Reviewer access for the Part 107 Test Prep app. Lists salted SHA-256 hashes of accepted reviewer codes, never the codes. Remove a hash (or set enabled to false) to revoke that code; devices lose access on next launch.",
+  "enabled": true,
+  "codeHashes": [
+    "6009e6e4b3d48255d26492eada9927cf7cd1fa0d189a416768295832462ec75f"
+  ]
+}
