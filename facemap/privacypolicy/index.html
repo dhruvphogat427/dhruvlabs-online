@@ -43,7 +43,7 @@
         <span class="eyebrow">FaceMap</span>
         <h1>Privacy Policy</h1>
         <p>How FaceMap, developed under the DSLR Labs brand, collects and handles your data.</p>
-        <p class="legal-updated">Last updated: 12 November 2026</p>
+        <p class="legal-updated">Last updated: 6 December 2026</p>
       </div>
 
       <div class="legal-content">
@@ -106,10 +106,10 @@
             </div>
             <div>
               <dt>Notifications</dt>
-              <dd>Only requested if you opt in to re-scan reminders — never asked for otherwise.</dd>
+              <dd>Only requested if you opt in to reminders — never asked for otherwise. With it, FaceMap can show: your haircut and beard-trim reminders; if you scanned but did not buy, at most two reminders (after 1 and 3 days) that your plan is saved; and occasional FaceMap news (for example new styles) sent through Firebase Cloud Messaging. You can turn notifications off at any time in Android's settings.</dd>
             </div>
           </dl>
-          <p>FaceMap does not request storage, contacts, location, or microphone permissions. FaceMap also has internet access, which is used only for purchases (Google Play and RevenueCat), anonymous usage counts (Firebase Analytics and Mixpanel), and diagnostics from Google's on-device ML library. No photo, measurement, or face data is ever sent through it. See Third parties below.</p>
+          <p>FaceMap does not request storage, contacts, location, or microphone permissions. FaceMap also has internet access, which is used only for purchases (Google Play and RevenueCat), anonymous usage counts (Firebase Analytics and Mixpanel), delivering notifications (Firebase Cloud Messaging), and diagnostics from Google's on-device ML library. No photo, measurement, or face data is ever sent through it. See Third parties below.</p>
         </section>
 
         <section>
@@ -140,6 +140,10 @@
               <dt>Mixpanel</dt>
               <dd>Receives the same anonymous usage counts as Firebase Analytics, so we can see where people get stuck in the app. See "Anonymous usage counts" below.</dd>
             </div>
+            <div>
+              <dt>Firebase Cloud Messaging (Google)</dt>
+              <dd>Delivers occasional FaceMap news notifications to people who allowed notifications. It uses a random device token created by Firebase; FaceMap does not store it, link it to you, or send any photo or analysis data through it.</dd>
+            </div>
           </dl>
 
           <h3>Anonymous usage counts</h3>
@@ -147,7 +151,7 @@
           <ul class="legal-list">
             <li><b>What is collected:</b> these app-activity events, with fixed labels and rounded numbers (for example how many seconds a scan took, which step of onboarding you reached, or which preset choice you tapped on an onboarding question), plus a random app-instance ID that Firebase and Mixpanel each generate on your device, your app version, Android version, device model, approximate country, and language.</li>
             <li><b>What is never collected:</b> your photo, face mesh, measurements, face shape, Face Score, results, anything you type, your name, email, or phone number, or your advertising ID. FaceMap does not use Firebase or Mixpanel for advertising, does not sell this data, and does not share it for ads. There are no accounts, so these events are never linked to your name.</li>
-            <li><b>Your choice:</b> turn it off any time in Settings → "Share anonymous usage". In the European Economic Area, the United Kingdom, and Switzerland it starts off and only begins if you turn it on. The same switch controls both Firebase Analytics and Mixpanel. Turning it off stops new events from being sent and clears any Mixpanel events still waiting on your device.</li>
+            <li><b>Your choice:</b> turn it off any time in Settings → "Share anonymous usage". In the European Economic Area, the United Kingdom, and Switzerland (decided from your phone's region or its SIM / mobile network country) it starts off. Before your first scan FaceMap asks you once, with equal "Allow" and "Not now" buttons; nothing is counted unless you tap "Allow". If you allow it, FaceMap sends, once, the onboarding answers you already gave in the app (for example hair length or how often you see a barber, as fixed labels) and then counts usage from that moment on. Choosing "Not now" sends nothing. The same switch controls both Firebase Analytics and Mixpanel. Turning it off stops new events from being sent and clears any Mixpanel events still waiting on your device.</li>
             <li><b>Retention:</b> event data is kept in Firebase for up to 14 months and then deleted automatically. Mixpanel keeps event data while FaceMap's analytics project is active, and it is deleted when that project is closed. Google and Mixpanel process this data as our service providers under their own privacy policies, and it may be handled on servers outside your country.</li>
           </ul>
         </section>
