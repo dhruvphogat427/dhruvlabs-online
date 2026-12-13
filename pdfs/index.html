@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=pdf2" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=pdf3" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -48,6 +48,7 @@
         <span class="eyebrow">PDF guides</span>
         <h1>Build apps with Claude. Get paid.</h1>
         <p class="lede">Simple, step-by-step PDF guides from my own app journey. Pay by UPI and download right away. Early buyers get the lowest price.</p>
+        <p class="pdf-offer" id="early-banner" hidden></p>
         <div class="hero-actions">
           <a href="#star-pdfs" class="btn btn-primary">See the PDFs</a>
           <a href="#download-again" class="btn btn-ghost">Already bought? Download again</a>
@@ -76,10 +77,7 @@
             <p class="desc">My real numbers, my apps, and how I grew them from Play Store search with Claude. No ads. No team. No coding degree.</p>
           </div>
           <div class="spotlight-actions">
-            <span class="pdf-price pdf-price-lg" data-price-for="01-star-earnings">₹99</span>
-            <button type="button" class="btn btn-primary" data-buy="01-star-earnings">Buy for ₹99</button>
-            <span class="note pdf-steps" data-steps-for="01-star-earnings"></span>
-            <span class="note">UPI or card. Instant download.</span>
+            <span class="pdf-included">In the star pack</span>
           </div>
         </article>
         <article class="spotlight-card pdf-star">
@@ -90,13 +88,27 @@
             <p class="desc">30 small app ideas that people already search for and pay for. Each one has who it is for, the competition, how to charge, and how to build it with Claude Code.</p>
           </div>
           <div class="spotlight-actions">
-            <span class="pdf-price pdf-price-lg" data-price-for="02-star-30-ideas">₹99</span>
-            <button type="button" class="btn btn-primary" data-buy="02-star-30-ideas">Buy for ₹99</button>
-            <span class="note pdf-steps" data-steps-for="02-star-30-ideas"></span>
-            <span class="note">UPI or card. Instant download.</span>
+            <span class="pdf-included">In the star pack</span>
           </div>
         </article>
         </div>
+        <article class="spotlight-card pdf-bundle pdf-pack">
+          <div class="spotlight-body">
+            <p class="product-category">Star pack · 2 PDFs</p>
+            <h3>Both star PDFs, one payment</h3>
+            <p class="desc">My real $64 story and the 30 ready app ideas, together. Pay once and download both.</p>
+          </div>
+          <div class="spotlight-actions pdf-pricebox">
+            <span class="pdf-badge" data-badge-for="stars-2" hidden>Early price</span>
+            <div class="pdf-pricerow">
+              <s class="pdf-was" data-was-for="stars-2" hidden>₹199</s>
+              <span class="pdf-price pdf-price-lg" data-price-for="stars-2">₹99</span>
+            </div>
+            <button type="button" class="btn btn-primary" data-buy="stars-2">Buy both for ₹99</button>
+            <span class="pdf-steps" data-steps-for="stars-2"></span>
+            <span class="note">UPI or card. Instant download.</span>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -107,11 +119,15 @@
             <p class="product-category">Bundle · 25 PDFs</p>
             <h3>All 25 PDF guides in one pack</h3>
             <p class="desc">Claude Code, Play Store, App Store, getting downloads, getting paid. Everything below, in one payment. Download each PDF straight to your phone or laptop.</p>
-            <p class="pdf-early" id="bundle-early" hidden></p>
           </div>
-          <div class="spotlight-actions">
-            <span class="pdf-price pdf-price-lg" data-price-for="bundle-25">₹99</span>
+          <div class="spotlight-actions pdf-pricebox">
+            <span class="pdf-badge" data-badge-for="bundle-25" hidden>Early price</span>
+            <div class="pdf-pricerow">
+              <s class="pdf-was" data-was-for="bundle-25" hidden>₹199</s>
+              <span class="pdf-price pdf-price-lg" data-price-for="bundle-25">₹99</span>
+            </div>
             <button type="button" class="btn btn-primary" data-buy="bundle-25">Buy the bundle for ₹99</button>
+            <span class="pdf-steps" data-steps-for="bundle-25"></span>
             <span class="note">UPI or card. Instant download.</span>
           </div>
         </article>
@@ -525,6 +541,6 @@
   </footer>
 
   <script src="/assets/js/main.js"></script>
-  <script src="/assets/js/store.js?v=pdf2"></script>
+  <script src="/assets/js/store.js?v=pdf3"></script>
 </body>
 </html>

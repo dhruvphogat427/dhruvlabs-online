@@ -45,8 +45,8 @@ same pattern as `/trycut/`. No routing config changes needed on any static host.
 
 Sells the PDF guides. Buyer pays by UPI or card in Razorpay, then gets Download buttons.
 
-What is for sale: the 2 star PDFs (each on its own) and one **bundle of the other 25 PDFs**.
-Price steps, counted separately for the bundle and for each star PDF: sales 1-10 cost ₹99,
+What is for sale: the **star pack** (the 2 star PDFs, one payment) and the **bundle of the other 25 PDFs**.
+Price steps, counted separately for the star pack and for the bundle: sales 1-10 cost ₹99,
 sales 11-20 cost ₹149, sales 21 and later cost ₹199. The server works the price out from the
 number of paid sales. Test-mode sales are counted apart from live sales. Later they can type the phone number they paid with in
 **Download again** and get their PDFs back. No emails, no accounts.
@@ -57,7 +57,7 @@ How it works:
 pdfs/index.html            Store page (static HTML, generated from the PDF list)
 assets/js/store.js         Buy + download buttons (talks to /api/*)
 api/_products.js           The PDF list, what is for sale, and the price steps. The server trusts only this file.
-api/create-order.js        Makes a Razorpay order for a star PDF or the bundle, at today's price
+api/create-order.js        Makes a Razorpay order for the star pack or the bundle, at today's price
 api/prices.js              Today's price for each item (the page shows it)
 api/verify-payment.js      Checks Razorpay's signature, re-reads the payment, saves the purchase
 api/razorpay-webhook.js    Backup: saves the purchase even if the buyer closes the page

@@ -48,22 +48,38 @@
   function rupees(paise) { return "₹" + Math.round(paise / 100); }
 
   function showPrices(prices) {
+    var cheapest = null;
     Object.keys(prices).forEach(function (slug) {
       var p = prices[slug];
+      var early = !!(p.left && p.next_price); // still on an early price
       document.querySelectorAll('[data-price-for="' + slug + '"]').forEach(function (el) { el.textContent = rupees(p.price); });
       document.querySelectorAll('[data-buy="' + slug + '"]').forEach(function (el) {
-        el.textContent = (slug === "bundle-25" ? "Buy the bundle for " : "Buy for ") + rupees(p.price);
+        el.textContent = (slug === "bundle-25" ? "Buy the bundle for " : slug === "stars-2" ? "Buy both for " : "Buy for ") + rupees(p.price);
       });
-      // Only talk about the price going up while it really will.
-      var steps = p.left && p.next_price
-        ? "Early price. Goes up to " + rupees(p.next_price) + " after " + p.left + " more " + (p.left === 1 ? "sale" : "sales") + "."
+      // Crossed-out regular price and badge, only while the early price lasts (the regular price is real: it is what comes after).
+      document.querySelectorAll('[data-was-for="' + slug + '"]').forEach(function (el) {
+        el.textContent = rupees(p.regular_price);
+        el.hidden = !early;
+      });
+      document.querySelectorAll('[data-badge-for="' + slug + '"]').forEach(function (el) {
+        el.textContent = early ? "Early price · save " + rupees(p.regular_price - p.price) : "";
+        el.hidden = !early;
+      });
+      var steps = early
+        ? "Only " + p.left + " left at " + rupees(p.price) + ". Then " + rupees(p.next_price) + "."
         : "";
       document.querySelectorAll('[data-steps-for="' + slug + '"]').forEach(function (el) { el.textContent = steps; });
-      if (slug === "bundle-25") {
-        var early = document.getElementById("bundle-early");
-        if (early) { early.textContent = steps; early.hidden = !steps; }
-      }
+      if (early && (!cheapest || p.price < cheapest.price)) cheapest = p;
     });
+    var banner = document.getElementById("early-banner");
+    if (banner) {
+      if (cheapest) {
+        banner.textContent = "Early buyer offer: save up to " + rupees(cheapest.regular_price - cheapest.price) + ". Prices go up as spots run out.";
+        banner.hidden = false;
+      } else {
+        banner.hidden = true;
+      }
+    }
   }
 
   fetch("/api/prices")

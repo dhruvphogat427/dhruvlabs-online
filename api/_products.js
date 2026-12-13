@@ -2,9 +2,9 @@
 // never a price sent by the browser. `file` is the object name in the private Supabase bucket.
 //
 // What is for sale (SELLABLE):
-//   - each of the 2 star PDFs, on its own
+//   - "stars-2": the 2 star PDFs, in one payment
 //   - "bundle-25": the other 25 PDFs, in one payment
-// Price steps, counted per sellable item (the bundle and each star PDF have their own count):
+// Price steps, counted per sellable item (the star pack and the bundle have their own count):
 //   sales 1-10 = ₹99, sales 11-20 = ₹149, sales 21 and later = ₹199.
 
 const PRICE_STEPS = [
@@ -65,10 +65,11 @@ const BUNDLE_SLUG = "bundle-25";
 const BUNDLE_ITEMS = Object.keys(PRODUCTS).filter((slug) => !PRODUCTS[slug].star);
 
 // Things a buyer can pay for. `items` = the PDFs they get (slugs in PRODUCTS).
+const STAR_SLUG = "stars-2";
+const STAR_ITEMS = Object.keys(PRODUCTS).filter((slug) => PRODUCTS[slug].star);
+
 const SELLABLE = {};
-for (const slug of Object.keys(PRODUCTS)) {
-  if (PRODUCTS[slug].star) SELLABLE[slug] = { title: PRODUCTS[slug].title, items: [slug] };
-}
+SELLABLE[STAR_SLUG] = { title: "Both star PDFs (pack)", items: STAR_ITEMS };
 SELLABLE[BUNDLE_SLUG] = { title: "All " + BUNDLE_ITEMS.length + " PDF guides (bundle)", items: BUNDLE_ITEMS };
 
-module.exports = { PRODUCTS, SELLABLE, BUNDLE_SLUG, ALL_PRICES, priceForSold, stepInfo };
+module.exports = { PRODUCTS, SELLABLE, BUNDLE_SLUG, STAR_SLUG, ALL_PRICES, LAST_PRICE, priceForSold, stepInfo };

@@ -1607,15 +1607,86 @@ input:focus-visible {
   color: var(--ink-3);
 }
 
-.pdf-early,
 .pdf-steps {
   font-size: 13.5px;
   font-weight: 600;
   color: var(--ink-2);
 }
 
-.pdf-early {
-  margin-top: 10px;
+.pdf-steps:empty {
+  display: none;
+}
+
+/* Packs: two-part card (text + price box), and the early-price highlight */
+.pdf-bundle {
+  grid-template-columns: 1fr auto;
+}
+
+.pdf-pack {
+  margin-top: 20px;
+}
+
+.pdf-pricebox {
+  min-width: 220px;
+}
+
+.pdf-pricerow {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.pdf-was {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--ink-3);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.pdf-was[hidden],
+.pdf-badge[hidden],
+.pdf-offer[hidden] {
+  display: none;
+}
+
+.pdf-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  background: var(--signal-soft);
+  border: 1px solid var(--signal);
+}
+
+.pdf-offer {
+  display: inline-block;
+  margin: 4px 0 0;
+  padding: 9px 16px;
+  border-radius: var(--r-sm);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--signal-soft);
+  border: 1px solid var(--signal-line);
+}
+
+@media (max-width: 780px) {
+  .pdf-bundle {
+    grid-template-columns: 1fr;
+  }
+  .pdf-pricerow {
+    justify-content: flex-start;
+  }
+  .pdf-pricebox {
+    min-width: 0;
+  }
 }
 
 .pdf-dialog-hint,

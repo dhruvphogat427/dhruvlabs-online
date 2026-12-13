@@ -1,7 +1,8 @@
 // GET -> today's price for each thing on sale, so the page shows the right number.
-// { prices: { "<slug>": { price, left, next_price } } }  (amounts in paise; left = sales left at this price)
+// { prices: { "<slug>": { price, left, next_price, regular_price } } }  (amounts in paise; left = sales left at this price;
+// regular_price = the price after the early sales, shown crossed out while the early price lasts)
 const { SELLABLE, send, countSold } = require("./_lib");
-const { stepInfo } = require("./_products");
+const { stepInfo, LAST_PRICE } = require("./_products");
 
 module.exports = async (req, res) => {
   if (req.method !== "GET") {
@@ -14,7 +15,7 @@ module.exports = async (req, res) => {
     const prices = {};
     slugs.forEach((slug, i) => {
       const s = stepInfo(counts[i]);
-      prices[slug] = { price: s.price, left: s.left, next_price: s.nextPrice };
+      prices[slug] = { price: s.price, left: s.left, next_price: s.nextPrice, regular_price: LAST_PRICE };
     });
     // Short cache: fast page, and the number is at most about half a minute old.
     send(res, 200, { prices }, "public, s-maxage=20, stale-while-revalidate=40");

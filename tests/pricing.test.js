@@ -1,7 +1,7 @@
 // Run with: node --test tests/
 const test = require("node:test");
 const assert = require("node:assert");
-const { PRODUCTS, SELLABLE, BUNDLE_SLUG, ALL_PRICES, priceForSold, stepInfo } = require("../api/_products");
+const { PRODUCTS, SELLABLE, BUNDLE_SLUG, STAR_SLUG, ALL_PRICES, priceForSold, stepInfo } = require("../api/_products");
 const { checkPayment } = require("../api/_lib");
 
 test("price steps: 99 for sales 1-10, 149 for 11-20, 199 after", () => {
@@ -20,8 +20,10 @@ test("stepInfo says how many sales are left at the price", () => {
   assert.deepStrictEqual(stepInfo(20), { price: 19900, left: null, nextPrice: null });
 });
 
-test("for sale: 2 star PDFs and one 25-PDF bundle", () => {
-  assert.deepStrictEqual(Object.keys(SELLABLE).sort(), ["01-star-earnings", "02-star-30-ideas", BUNDLE_SLUG].sort());
+test("for sale: the 2-PDF star pack and the 25-PDF bundle, nothing else", () => {
+  assert.deepStrictEqual(Object.keys(SELLABLE).sort(), [BUNDLE_SLUG, STAR_SLUG].sort());
+  assert.deepStrictEqual(SELLABLE[STAR_SLUG].items, ["01-star-earnings", "02-star-30-ideas"]);
+  assert.ok(SELLABLE[STAR_SLUG].items.every((s) => PRODUCTS[s].star));
   assert.strictEqual(SELLABLE[BUNDLE_SLUG].items.length, 25);
   assert.ok(SELLABLE[BUNDLE_SLUG].items.every((s) => PRODUCTS[s] && !PRODUCTS[s].star));
   assert.strictEqual(Object.keys(PRODUCTS).length, 27);
@@ -42,6 +44,7 @@ test("checkPayment rejects a wrong or mismatched amount", () => {
 
 test("checkPayment rejects an unknown item, another order, other currency, an old order", () => {
   assert.throws(() => checkPayment(pay(), order({ notes: { slug: "03-first-app-1-day" } })));
+  assert.throws(() => checkPayment(pay(), order({ notes: { slug: "01-star-earnings" } }))); // stars are sold only as the pack
   assert.throws(() => checkPayment(pay({ order_id: "order_B" }), order()));
   assert.throws(() => checkPayment(pay({ currency: "USD" }), order()));
   assert.throws(() => checkPayment(pay(), order({ created_at: now() - 2 * 3600 })));
