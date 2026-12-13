@@ -41,6 +41,60 @@ netlify.toml                        Netlify-specific redirect/header config
 Create a new top-level folder (`/futureapp/`) with its own `index.html` files —
 same pattern as `/trycut/`. No routing config changes needed on any static host.
 
+## PDF store (`/pdfs/`)
+
+Sells the PDF guides. Buyer pays by UPI or card in Razorpay, then gets Download buttons.
+
+What is for sale: the 2 star PDFs (each on its own) and one **bundle of the other 25 PDFs**.
+Price steps, counted separately for the bundle and for each star PDF: sales 1-10 cost ₹99,
+sales 11-20 cost ₹149, sales 21 and later cost ₹199. The server works the price out from the
+number of paid sales. Test-mode sales are counted apart from live sales. Later they can type the phone number they paid with in
+**Download again** and get their PDFs back. No emails, no accounts.
+
+How it works:
+
+```
+pdfs/index.html            Store page (static HTML, generated from the PDF list)
+assets/js/store.js         Buy + download buttons (talks to /api/*)
+api/_products.js           The PDF list, what is for sale, and the price steps. The server trusts only this file.
+api/create-order.js        Makes a Razorpay order for a star PDF or the bundle, at today's price
+api/prices.js              Today's price for each item (the page shows it)
+api/verify-payment.js      Checks Razorpay's signature, re-reads the payment, saves the purchase
+api/razorpay-webhook.js    Backup: saves the purchase even if the buyer closes the page
+api/my-pdfs.js             Phone number -> bought PDFs
+api/download.js            Purchase -> fresh 2-minute link to the private file
+supabase/pdf-store.sql     Table + private bucket
+scripts/upload-pdfs.mjs    Uploads the 27 PDFs to the private bucket
+```
+
+The `api/` folder runs as Vercel serverless functions (Node 18+, no npm packages).
+It does not run on Netlify or GitHub Pages.
+
+### One-time setup
+
+1. **Supabase:** run `supabase/pdf-store.sql` in the SQL editor. Then upload the PDFs:
+   `SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/upload-pdfs.mjs "/path/to/pdfs"`
+2. **Vercel → Project → Settings → Environment Variables:**
+
+   | Name | Where to find it |
+   | --- | --- |
+   | `RAZORPAY_KEY_ID` | Razorpay Dashboard → Account & Settings → API Keys |
+   | `RAZORPAY_KEY_SECRET` | Same place (shown once when you make the key) |
+   | `RAZORPAY_WEBHOOK_SECRET` | Any long random text. Use the same text in step 3. |
+   | `SUPABASE_URL` | Supabase → Project Settings → API |
+   | `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project Settings → API keys (secret / service_role). Server only. |
+   | `PDF_BUCKET` | Optional. Defaults to `pdfs`. |
+
+3. **Razorpay webhook:** Dashboard → Webhooks → Add. URL
+   `https://dhruvlabs.online/api/razorpay-webhook`, events `payment.authorized`,
+   `payment.captured`, `order.paid`, secret = `RAZORPAY_WEBHOOK_SECRET`.
+4. Test with Razorpay **test mode** keys first. Switch to live keys after Razorpay KYC is approved.
+
+To change the price steps, edit `PRICE_STEPS` and `LAST_PRICE` in `api/_products.js`. To add a PDF, edit the same file and add a card in `pdfs/index.html`.
+Tests for the price rule: `node --test tests/pricing.test.js`.
+
+If you set the store up before price steps existed, run `supabase/pdf-store.sql` again. It is safe to repeat.
+
 ## Local preview
 
 No server required — but some browsers restrict `fetch`/module features on

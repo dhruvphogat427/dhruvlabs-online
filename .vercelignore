@@ -1,0 +1,5 @@
+# Not part of the public site
+scripts/
+supabase/
+README.md
+tests/
