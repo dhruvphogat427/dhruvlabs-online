@@ -2,7 +2,7 @@
 // No npm packages: Razorpay and Supabase are called over their REST APIs with fetch.
 
 const crypto = require("crypto");
-const { PRODUCTS } = require("./_products");
+const { PRODUCTS, SELLABLE, ALL_PRICES, priceForSold } = require("./_products");
 
 function env(name) {
   const v = process.env[name];
@@ -10,10 +10,10 @@ function env(name) {
   return v;
 }
 
-function send(res, status, body) {
+function send(res, status, body, cacheControl) {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json");
-  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("Cache-Control", cacheControl || "no-store");
   res.end(JSON.stringify(body));
 }
 
@@ -111,15 +111,45 @@ async function signedDownloadUrl(product) {
 
 /* ---------------- Purchases ---------------- */
 
-// Checks a payment against its order and our price list. Returns the product.
+// Test keys start with rzp_test_. Test sales are kept apart so they never use up the real price steps.
+function isTestMode() {
+  return env("RAZORPAY_KEY_ID").startsWith("rzp_test_");
+}
+
+// How many paid sales this item has (same mode: test sales count only in test mode, live only in live).
+async function countSold(slug) {
+  const res = await fetch(
+    supabaseUrl() + "/rest/v1/pdf_purchases?select=id&product_slug=eq." + encodeURIComponent(slug) +
+      "&is_test=eq." + isTestMode(),
+    { headers: supabaseHeaders({ Prefer: "count=exact", Range: "0-0" }) }
+  );
+  if (!res.ok) throw new Error("Database error " + res.status + ": " + (await res.text()));
+  const total = (res.headers.get("content-range") || "").split("/")[1];
+  const n = parseInt(total, 10);
+  if (!Number.isFinite(n)) throw new Error("Could not count sales for " + slug);
+  return n;
+}
+
+// Price in paise for the next sale of this item.
+async function currentPrice(slug) {
+  return priceForSold(await countSold(slug));
+}
+
+// An order made at an early price can only be paid within this time, so nobody can stockpile cheap orders.
+const ORDER_MAX_AGE_SECONDS = 60 * 60;
+
+// Checks a payment against its order and our price steps. Returns the item for sale.
 function checkPayment(payment, order) {
   const slug = order && order.notes && order.notes.slug;
-  const product = PRODUCTS[slug];
+  const product = SELLABLE[slug];
   if (!product) throw new Error("Unknown product on order " + (order && order.id));
   if (payment.order_id !== order.id) throw new Error("Payment does not belong to this order");
-  if (payment.currency !== "INR" || payment.amount !== product.price || order.amount !== product.price) {
-    throw new Error("Amount does not match the product price");
+  // Our server made this order with its own Razorpay key, so order.amount is a price we chose.
+  if (payment.currency !== "INR" || order.currency !== "INR" || payment.amount !== order.amount || !ALL_PRICES.includes(order.amount)) {
+    throw new Error("Amount does not match an allowed price");
   }
+  const age = Math.floor(Date.now() / 1000) - Number(order.created_at || 0);
+  if (!(age >= -300 && age <= ORDER_MAX_AGE_SECONDS)) throw new Error("This payment window has expired. Please start again.");
   return { slug, product };
 }
 
@@ -147,12 +177,13 @@ async function recordPurchase(payment, order) {
       product_slug: slug,
       phone: normalizePhone(payment.contact),
       amount: payment.amount,
+      is_test: isTestMode(),
     }],
   });
   return { slug, product, phone: normalizePhone(payment.contact) };
 }
 
 module.exports = {
-  PRODUCTS, env, send, onlyPost, bodyOf, safeEqualHex, hmacHex, normalizePhone,
-  razorpay, db, signedDownloadUrl, checkPayment, captureIfNeeded, recordPurchase,
+  PRODUCTS, SELLABLE, env, send, onlyPost, bodyOf, safeEqualHex, hmacHex, normalizePhone,
+  razorpay, db, signedDownloadUrl, countSold, currentPrice, checkPayment, captureIfNeeded, recordPurchase,
 };

@@ -1,17 +1,19 @@
-// POST { slug } -> creates a Razorpay order for one PDF at the price in _products.js.
-const { PRODUCTS, env, send, onlyPost, bodyOf, razorpay } = require("./_lib");
+// POST { slug } -> creates a Razorpay order for one sellable item (a star PDF or the 25-PDF bundle).
+// The price comes from how many sales the item already has (see _products.js), never from the browser.
+const { SELLABLE, env, send, onlyPost, bodyOf, razorpay, currentPrice } = require("./_lib");
 
 module.exports = async (req, res) => {
   if (!onlyPost(req, res)) return;
   try {
     const { slug } = bodyOf(req);
-    const product = PRODUCTS[slug];
+    const product = Object.prototype.hasOwnProperty.call(SELLABLE, slug) ? SELLABLE[slug] : null;
     if (!product) return send(res, 400, { error: "Unknown PDF" });
 
+    const price = await currentPrice(slug);
     const order = await razorpay("/orders", {
       method: "POST",
       body: {
-        amount: product.price,
+        amount: price,
         currency: "INR",
         receipt: ("pdf_" + Date.now()).slice(0, 40),
         notes: { slug },

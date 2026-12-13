@@ -43,8 +43,12 @@ same pattern as `/trycut/`. No routing config changes needed on any static host.
 
 ## PDF store (`/pdfs/`)
 
-Sells the PDF guides at ₹99 each. Buyer pays by UPI or card in Razorpay, then gets a
-**Download PDF** button. Later they can type the phone number they paid with in
+Sells the PDF guides. Buyer pays by UPI or card in Razorpay, then gets Download buttons.
+
+What is for sale: the 2 star PDFs (each on its own) and one **bundle of the other 25 PDFs**.
+Price steps, counted separately for the bundle and for each star PDF: sales 1-10 cost ₹99,
+sales 11-20 cost ₹149, sales 21 and later cost ₹199. The server works the price out from the
+number of paid sales. Test-mode sales are counted apart from live sales. Later they can type the phone number they paid with in
 **Download again** and get their PDFs back. No emails, no accounts.
 
 How it works:
@@ -52,8 +56,9 @@ How it works:
 ```
 pdfs/index.html            Store page (static HTML, generated from the PDF list)
 assets/js/store.js         Buy + download buttons (talks to /api/*)
-api/_products.js           The PDF list and price. The server trusts only this file.
-api/create-order.js        Makes a Razorpay order for one PDF
+api/_products.js           The PDF list, what is for sale, and the price steps. The server trusts only this file.
+api/create-order.js        Makes a Razorpay order for a star PDF or the bundle, at today's price
+api/prices.js              Today's price for each item (the page shows it)
 api/verify-payment.js      Checks Razorpay's signature, re-reads the payment, saves the purchase
 api/razorpay-webhook.js    Backup: saves the purchase even if the buyer closes the page
 api/my-pdfs.js             Phone number -> bought PDFs
@@ -85,7 +90,10 @@ It does not run on Netlify or GitHub Pages.
    `payment.captured`, `order.paid`, secret = `RAZORPAY_WEBHOOK_SECRET`.
 4. Test with Razorpay **test mode** keys first. Switch to live keys after Razorpay KYC is approved.
 
-To change the price or add a PDF, edit `api/_products.js` and the card in `pdfs/index.html`.
+To change the price steps, edit `PRICE_STEPS` and `LAST_PRICE` in `api/_products.js`. To add a PDF, edit the same file and add a card in `pdfs/index.html`.
+Tests for the price rule: `node --test tests/pricing.test.js`.
+
+If you set the store up before price steps existed, run `supabase/pdf-store.sql` again. It is safe to repeat.
 
 ## Local preview
 

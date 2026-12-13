@@ -1576,8 +1576,46 @@ input:focus-visible {
   font-weight: 600;
 }
 
-.pdf-dialog #buy-done-download {
+.pdf-dialog .pdf-done-list {
   width: 100%;
+  max-height: min(48vh, 360px);
+  overflow-y: auto;
+  margin-top: 0;
+}
+
+.pdf-dialog .pdf-done-list li {
+  background: var(--paper);
+  border-color: var(--line);
+}
+
+.pdf-dialog .pdf-done-list li span {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.pdf-dialog .pdf-done-list .btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+  flex: none;
+}
+
+.pdf-included {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.pdf-early,
+.pdf-steps {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.pdf-early {
+  margin-top: 10px;
 }
 
 .pdf-dialog-hint,

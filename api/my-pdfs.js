@@ -1,5 +1,6 @@
 // POST { phone } -> the PDFs bought with that phone number (the number typed in Razorpay checkout).
-const { PRODUCTS, send, onlyPost, bodyOf, normalizePhone, db } = require("./_lib");
+// A bundle purchase shows every PDF in the bundle.
+const { PRODUCTS, SELLABLE, send, onlyPost, bodyOf, normalizePhone, db } = require("./_lib");
 
 module.exports = async (req, res) => {
   if (!onlyPost(req, res)) return;
@@ -14,9 +15,13 @@ module.exports = async (req, res) => {
     const seen = new Set();
     const items = [];
     for (const r of rows || []) {
-      if (seen.has(r.product_slug) || !PRODUCTS[r.product_slug]) continue;
-      seen.add(r.product_slug);
-      items.push({ payment_id: r.payment_id, slug: r.product_slug, title: PRODUCTS[r.product_slug].title });
+      const bought = Object.prototype.hasOwnProperty.call(SELLABLE, r.product_slug) ? SELLABLE[r.product_slug] : null;
+      if (!bought) continue;
+      for (const slug of bought.items) {
+        if (seen.has(slug) || !PRODUCTS[slug]) continue; // same PDF bought twice: show it once
+        seen.add(slug);
+        items.push({ payment_id: r.payment_id, slug, title: PRODUCTS[slug].title });
+      }
     }
     send(res, 200, { items });
   } catch (e) {

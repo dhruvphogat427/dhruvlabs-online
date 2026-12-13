@@ -44,12 +44,39 @@
     return checkoutLoading;
   }
 
-  function download(paymentId, btn, msgEl) {
+  /* ---------------- Today's prices ---------------- */
+  function rupees(paise) { return "₹" + Math.round(paise / 100); }
+
+  function showPrices(prices) {
+    Object.keys(prices).forEach(function (slug) {
+      var p = prices[slug];
+      document.querySelectorAll('[data-price-for="' + slug + '"]').forEach(function (el) { el.textContent = rupees(p.price); });
+      document.querySelectorAll('[data-buy="' + slug + '"]').forEach(function (el) {
+        el.textContent = (slug === "bundle-25" ? "Buy the bundle for " : "Buy for ") + rupees(p.price);
+      });
+      // Only talk about the price going up while it really will.
+      var steps = p.left && p.next_price
+        ? "Early price. Goes up to " + rupees(p.next_price) + " after " + p.left + " more " + (p.left === 1 ? "sale" : "sales") + "."
+        : "";
+      document.querySelectorAll('[data-steps-for="' + slug + '"]').forEach(function (el) { el.textContent = steps; });
+      if (slug === "bundle-25") {
+        var early = document.getElementById("bundle-early");
+        if (early) { early.textContent = steps; early.hidden = !steps; }
+      }
+    });
+  }
+
+  fetch("/api/prices")
+    .then(function (res) { return res.ok ? res.json() : null; })
+    .then(function (data) { if (data && data.prices) showPrices(data.prices); })
+    .catch(function () { /* the page keeps its default prices; the server still charges the right one */ });
+
+  function download(paymentId, slug, btn, msgEl) {
     var label = btn.textContent;
     btn.disabled = true;
     btn.textContent = "Preparing…";
     if (msgEl) msgEl.textContent = "";
-    return post("/api/download", { payment_id: paymentId })
+    return post("/api/download", { payment_id: paymentId, slug: slug })
       .then(function (data) { window.location.href = data.url; })
       .catch(function (e) { if (msgEl) msgEl.textContent = e.message; else toast(e.message); })
       .then(function () { btn.disabled = false; btn.textContent = label; });
@@ -57,13 +84,29 @@
 
   /* ---------------- After payment ---------------- */
   var dialog = document.getElementById("buy-done");
-  var doneBtn = document.getElementById("buy-done-download");
+  var doneList = document.getElementById("buy-done-list");
   var doneMsg = document.getElementById("buy-done-msg");
-  var currentPaymentId = null;
+
+  function addDownloadRow(listEl, item, msgEl) {
+    var li = document.createElement("li");
+    var name = document.createElement("span");
+    name.textContent = item.title;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn btn-primary btn-sm";
+    b.textContent = "Download";
+    b.addEventListener("click", function () { download(item.payment_id, item.slug, b, msgEl); });
+    li.appendChild(name);
+    li.appendChild(b);
+    listEl.appendChild(li);
+  }
 
   function showDone(result) {
-    currentPaymentId = result.payment_id;
     document.getElementById("buy-done-name").textContent = result.title;
+    doneList.innerHTML = "";
+    result.items.forEach(function (it) {
+      addDownloadRow(doneList, { payment_id: result.payment_id, slug: it.slug, title: it.title }, doneMsg);
+    });
     document.getElementById("buy-done-hint").textContent = result.phone_hint
       ? "Want it again later? Use “Download again” with your phone number ending in " + result.phone_hint + "."
       : "Want it again later? Use “Download again” with the phone number you paid with.";
@@ -72,9 +115,6 @@
     else if (dialog) dialog.setAttribute("open", "");
   }
 
-  if (doneBtn) doneBtn.addEventListener("click", function () {
-    if (currentPaymentId) download(currentPaymentId, doneBtn, doneMsg);
-  });
   var closeBtn = document.getElementById("buy-done-close");
   if (closeBtn) closeBtn.addEventListener("click", function () {
     if (dialog.close) dialog.close(); else dialog.removeAttribute("open");
@@ -139,19 +179,7 @@
           return;
         }
         againMsg.textContent = data.items.length === 1 ? "1 PDF found." : data.items.length + " PDFs found.";
-        data.items.forEach(function (item) {
-          var li = document.createElement("li");
-          var name = document.createElement("span");
-          name.textContent = item.title;
-          var b = document.createElement("button");
-          b.type = "button";
-          b.className = "btn btn-primary btn-sm";
-          b.textContent = "Download";
-          b.addEventListener("click", function () { download(item.payment_id, b, againMsg); });
-          li.appendChild(name);
-          li.appendChild(b);
-          list.appendChild(li);
-        });
+        data.items.forEach(function (item) { addDownloadRow(list, item, againMsg); });
       })
       .catch(function (e) { againMsg.textContent = e.message; })
       .then(function () { submit.disabled = false; });

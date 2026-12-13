@@ -1,6 +1,6 @@
 // POST { razorpay_order_id, razorpay_payment_id, razorpay_signature }
 // Checks Razorpay's signature, then re-reads the payment from Razorpay before unlocking the PDF.
-const { env, send, onlyPost, bodyOf, safeEqualHex, hmacHex, razorpay, checkPayment, captureIfNeeded, recordPurchase } = require("./_lib");
+const { PRODUCTS, env, send, onlyPost, bodyOf, safeEqualHex, hmacHex, razorpay, checkPayment, captureIfNeeded, recordPurchase } = require("./_lib");
 
 module.exports = async (req, res) => {
   if (!onlyPost(req, res)) return;
@@ -28,6 +28,7 @@ module.exports = async (req, res) => {
       payment_id: paymentId,
       slug,
       title: product.title,
+      items: product.items.map((s) => ({ slug: s, title: PRODUCTS[s].title })),
       phone_hint: phone ? phone.slice(-4) : "",
     });
   } catch (e) {
