@@ -41,6 +41,52 @@ netlify.toml                        Netlify-specific redirect/header config
 Create a new top-level folder (`/futureapp/`) with its own `index.html` files —
 same pattern as `/trycut/`. No routing config changes needed on any static host.
 
+## PDF store (`/pdfs/`)
+
+Sells the PDF guides at ₹99 each. Buyer pays by UPI or card in Razorpay, then gets a
+**Download PDF** button. Later they can type the phone number they paid with in
+**Download again** and get their PDFs back. No emails, no accounts.
+
+How it works:
+
+```
+pdfs/index.html            Store page (static HTML, generated from the PDF list)
+assets/js/store.js         Buy + download buttons (talks to /api/*)
+api/_products.js           The PDF list and price. The server trusts only this file.
+api/create-order.js        Makes a Razorpay order for one PDF
+api/verify-payment.js      Checks Razorpay's signature, re-reads the payment, saves the purchase
+api/razorpay-webhook.js    Backup: saves the purchase even if the buyer closes the page
+api/my-pdfs.js             Phone number -> bought PDFs
+api/download.js            Purchase -> fresh 2-minute link to the private file
+supabase/pdf-store.sql     Table + private bucket
+scripts/upload-pdfs.mjs    Uploads the 27 PDFs to the private bucket
+```
+
+The `api/` folder runs as Vercel serverless functions (Node 18+, no npm packages).
+It does not run on Netlify or GitHub Pages.
+
+### One-time setup
+
+1. **Supabase:** run `supabase/pdf-store.sql` in the SQL editor. Then upload the PDFs:
+   `SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/upload-pdfs.mjs "/path/to/pdfs"`
+2. **Vercel → Project → Settings → Environment Variables:**
+
+   | Name | Where to find it |
+   | --- | --- |
+   | `RAZORPAY_KEY_ID` | Razorpay Dashboard → Account & Settings → API Keys |
+   | `RAZORPAY_KEY_SECRET` | Same place (shown once when you make the key) |
+   | `RAZORPAY_WEBHOOK_SECRET` | Any long random text. Use the same text in step 3. |
+   | `SUPABASE_URL` | Supabase → Project Settings → API |
+   | `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project Settings → API keys (secret / service_role). Server only. |
+   | `PDF_BUCKET` | Optional. Defaults to `pdfs`. |
+
+3. **Razorpay webhook:** Dashboard → Webhooks → Add. URL
+   `https://dhruvlabs.online/api/razorpay-webhook`, events `payment.authorized`,
+   `payment.captured`, `order.paid`, secret = `RAZORPAY_WEBHOOK_SECRET`.
+4. Test with Razorpay **test mode** keys first. Switch to live keys after Razorpay KYC is approved.
+
+To change the price or add a PDF, edit `api/_products.js` and the card in `pdfs/index.html`.
+
 ## Local preview
 
 No server required — but some browsers restrict `fetch`/module features on

@@ -1411,3 +1411,200 @@ input:focus-visible {
   color: var(--ink-3);
   margin-bottom: 24px;
 }
+
+/* ==========================================================================
+   PDF store (/pdfs/)
+   ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pdf-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.pdf-price {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.pdf-price-lg {
+  font-size: 30px;
+}
+
+.pdf-card h3 {
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.pdf-card .product-card-foot .btn {
+  width: 100%;
+}
+
+.pdf-star-list {
+  display: grid;
+  gap: 20px;
+}
+
+.pdf-star-badge {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--r-md);
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+  color: var(--signal);
+  background: var(--signal-soft);
+  border: 1px solid var(--signal-line);
+}
+
+.pdf-star .spotlight-body .product-category {
+  margin: 0 0 8px;
+}
+
+.pdf-again-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.pdf-again-form input {
+  flex: 1 1 220px;
+  font: inherit;
+  font-size: 16px;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--dark-line);
+  background: var(--dark-2);
+  color: var(--dark-ink);
+}
+
+.pdf-again-form input::placeholder {
+  color: var(--dark-ink-2);
+}
+
+.pdf-again .pdf-msg {
+  margin-top: 12px;
+  min-height: 1.4em;
+}
+
+.pdf-again-list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 0;
+}
+
+.pdf-again-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--dark-line);
+  border-radius: var(--r-sm);
+  background: var(--dark-2);
+}
+
+.pdf-again-list li span {
+  color: var(--dark-ink);
+  font-size: 15px;
+}
+
+.pdf-again-list .btn-primary,
+.pdf-again-form .btn-primary {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.pdf-fineprint {
+  margin-top: 18px;
+  font-size: 13.5px;
+  color: var(--ink-3);
+  max-width: 70ch;
+}
+
+.pdf-fineprint a {
+  text-decoration: underline;
+}
+
+.pdf-dialog {
+  border: 0;
+  border-radius: var(--r-lg);
+  padding: 0;
+  width: min(440px, calc(100vw - 32px));
+  box-shadow: var(--shadow-md);
+  margin: auto;
+}
+
+.pdf-dialog::backdrop {
+  background: rgba(11, 13, 18, 0.55);
+}
+
+.pdf-dialog-inner {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  padding: 28px;
+}
+
+.pdf-dialog h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+}
+
+.pdf-dialog-name {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.pdf-dialog #buy-done-download {
+  width: 100%;
+}
+
+.pdf-dialog-hint,
+.pdf-dialog .pdf-msg {
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+
+.pdf-dialog .pdf-msg:empty {
+  display: none;
+}
+
+.pdf-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 100;
+  max-width: calc(100vw - 32px);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 18px;
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-md);
+  font-size: 14.5px;
+}
+
+.pdf-toast[hidden] {
+  display: none;
+}
