@@ -105,7 +105,15 @@ function getLandmarker() {
 }
 
 // Warm up the model once the page is idle, so the first result is quick.
-(window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(() => { getLandmarker().catch(() => {}); });
+// Start loading the model when the visitor shows intent (hover, focus or touch on the photo buttons),
+// not for every page view, and never on Data Saver.
+const saveData = navigator.connection && navigator.connection.saveData;
+if (!saveData) {
+  const warm = () => { getLandmarker().catch(() => {}); };
+  document.querySelectorAll('.tool-actions label, .tool-actions input').forEach((el) => {
+    ['pointerenter', 'focus', 'touchstart'].forEach((ev) => el.addEventListener(ev, warm, { once: true, passive: true }));
+  });
+}
 
 function loadImage(file) {
   return new Promise((resolve, reject) => {
