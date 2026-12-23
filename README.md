@@ -28,6 +28,10 @@ facemap/termsofservice/index.html   FaceMap Terms of Service
 part107/index.html                  Part 107 Test Prep product page
 part107/privacypolicy/index.html    Part 107 Test Prep Privacy Policy
 part107/termsofservice/index.html   Part 107 Test Prep Terms of Service
+baemate/index.html                  BaeMate product page
+baemate/privacypolicy/index.html    BaeMate Privacy Policy
+baemate/termsofservice/index.html   BaeMate Terms of Service
+baemate/deleteaccount/index.html    BaeMate account-deletion page
 404.html                            Not-found page (used by most static hosts automatically)
 assets/css/style.css                Full design system + component styles
 assets/js/main.js                   Progressive enhancement only
