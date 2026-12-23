@@ -32,6 +32,10 @@ baemate/index.html                  BaeMate product page
 baemate/privacypolicy/index.html    BaeMate Privacy Policy
 baemate/termsofservice/index.html   BaeMate Terms of Service
 baemate/deleteaccount/index.html    BaeMate account-deletion page
+rosmy/index.html                  Rosmy product page
+rosmy/privacypolicy/index.html    Rosmy Privacy Policy
+rosmy/termsofservice/index.html   Rosmy Terms of Service
+rosmy/deleteaccount/index.html    Rosmy account-deletion page
 404.html                            Not-found page (used by most static hosts automatically)
 assets/css/style.css                Full design system + component styles
 assets/js/main.js                   Progressive enhancement only
